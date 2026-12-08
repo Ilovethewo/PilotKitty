@@ -53,6 +53,7 @@ This table indicates firmware versions for which the *current version* of this r
 | **CSSFontFace** | Lapse | 7.00 - 11.02 |
 | **CSSFontFace** | Netctrl | 9.00 - 11.02 |
 | **Wobkot (Slopkit)**      | Lapse |   9.00 - 12.02 |
+| **Wobkot (Slopkit)**      | Afterglow |   9.00 - 14.02 |
 | **Slopkit**     | Lapse  |  10.00 - 12.02 |
 | **Slopkit**     | Netctrl  |  12.50 - 13.00 |
 | **Slopkit**     | Relapse  |  12.50 - 13.52 |
@@ -194,7 +195,7 @@ AGPL-3.0-or-later (see [LICENSE](LICENSE)). Part of this repo belongs to the gro
 - **Raw Game:** For implementing a PS4 port for the Slopkit Lapse and Netctrl and also SlopKit Relapse.
 - **sleirsgoevy:** For 6.7x kernel exploit. 
 - **TheFlow:** For Netctrl kernel exploit.
-- **ufm42:** For CSSFontFace Netctrl and Lapse and Wobkot Lapse implementations.
-- **m0zz:** For slopkit afterglow source
+- **ufm42:** For CSSFontFace Netctrl and Lapse and Wobkot Lapse and Afterglow implementations.
+- **m0zz:** For slopkit afterglow implementation
 
 Check the appropriate files for any **extra** contributors. Unless otherwise stated, everything here can also be credited to us.

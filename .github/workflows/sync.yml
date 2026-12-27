@@ -1,34 +1,46 @@
-name: Sync WebKitty Fork
+name: Sync WebKitty Upstream
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Runs automatically every day at midnight
-  workflow_dispatch: # Allows you to manually trigger it with a button
+    # Run hourly, offset from the top of the hour to reduce queue delays.
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync
+  cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout target repo
+      - name: Check out PilotKitty
         uses: actions/checkout@v4
-
-      - name: Sync upstream changes
-        id: sync
-        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
         with:
-          target_sync_branch: main
-          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
-          upstream_sync_branch: main
-          upstream_sync_repo: ArabPixel/WebKitty
-          
-      - name: Overwrite Domain for PS4 Host
-        run: |
-          echo "webkitty.party" > CNAME
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
-          git add CNAME
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Keep custom domain webkitty.party" && git push)
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Sync check
-        if: failure()
-        run: echo "Sync failed. Check for merge conflicts!"
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Fetch and merge WebKitty
+        run: |
+          git remote add upstream https://github.com/ArabPixel/WebKitty.git
+          git fetch upstream main
+          git merge --no-edit upstream/main
+
+      - name: Restore PilotKitty custom domain
+        run: |
+          printf '%s\n' 'webkitty.party' > CNAME
+          if ! git diff --quiet -- CNAME; then
+            git add CNAME
+            git commit -m "Keep custom domain webkitty.party"
+          fi
+
+      - name: Push synced main branch
+        run: git push origin HEAD:main

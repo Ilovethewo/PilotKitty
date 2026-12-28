@@ -167,7 +167,7 @@ function run() {
     var fontAb = null;
     try {
       var fx = new XMLHttpRequest();
-      fx.open("GET", "f.ttf", false);
+      fx.open("GET", "src/exlpo/f.ttf", false);
       fx.responseType = "arraybuffer";
       fx.send();
       if (fx.response) fontAb = fx.response;
@@ -177,7 +177,7 @@ function run() {
     if (!fontAb) {
       try {
         var fy = new XMLHttpRequest();
-        fy.open("GET", "f.ttf", false);
+        fy.open("GET", "src/exlpo/f.ttf", false);
         fy.overrideMimeType("text/plain; charset=x-user-defined");
         fy.send();
         var rt = fy.responseText;
@@ -1760,6 +1760,7 @@ function run() {
                     var targetParity = -1;
                     for (var ci = 0; ci < calls.length; ci++) {
                       var call = calls[ci];
+                      if (!call) continue;
                       if (targetParity >= 0 && ((insts.length & 1) !== targetParity)) insts.push(G.XOR);
                       for (var ai = 0; ai < call.args.length; ai++) {
                         insts.push(ag[ai]);
@@ -2302,7 +2303,9 @@ function run() {
                       args: [fd398],
                       save: rig2.F + 0x08n
                     });
-                    for (var sw = 18; sw < 115; sw++) raceCalls.push(sprayCalls[sw]);
+                    for (var sw = 18; sw < 115; sw++) {
+                      if (sprayCalls[sw]) raceCalls.push(sprayCalls[sw]);
+                    }
                     var TS = PAD + 0xf00n;
                     RW.write64(TS, 0n);
                     RW.write64(TS + 8n, 1000000n);

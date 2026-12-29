@@ -44,11 +44,13 @@ CACHE:
 ../../../includes/js/languages/zh-cn.js
 ../../../includes/js/languages/ar.js
 ../../../includes/js/languages/en.js
+../../../includes/js/languages/it.js
 ../../../includes/js/languages/de.js
 ../../../includes/js/languages/pt-br.js
 ../../../includes/js/languages/vi-vn.js
 ../../../includes/js/languages/idn.js
 ../../../includes/js/languages/ja.js
+../../../includes/js/languages/pl.js
 ../../../includes/js/languages/sk.js
 ../../../includes/js/deliverPayload.js
 ../../../includes/payloads/Bins/WebRTE.bin
